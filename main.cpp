@@ -1,0 +1,44 @@
+#include <string>
+#include <vector>
+
+void midpoint_value() {
+    int a = 14, b = 30;
+    int mid = (a + b) / 2;
+    (void)mid;
+}
+
+void count_spaces() {
+    std::string text = "a b  c   d";
+    int spaces = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if (text[i] == ' ') spaces += 1;
+    }
+    (void)spaces;
+}
+
+void average_values() {
+    int values[3] = {12, 18, 24};
+    int total = values[0] + values[1] + values[2];
+    int average = total / 3;
+    (void)average;
+}
+
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
+extern "C" int still_orbit();
+extern "C" void silver_thicket();
+extern "C" void swift_grove();
+
+int main() {
+    midpoint_value();
+    count_spaces();
+    average_values();
+    double_value();
+    silver_thicket();
+    swift_grove();
+    return still_orbit();
+}
