@@ -102,6 +102,18 @@ void text_contains() {
     (void)found;
 }
 
+void sum_squares() {
+    int acc = 0;
+    for (int i = -5; i <= 5; ++i) acc += i * i;
+    (void)acc;
+}
+
+void bit_flip() {
+    unsigned int n = 0b1100u;
+    unsigned int flipped = n ^ 0b1111u;
+    (void)flipped;
+}
+
 extern "C" int still_orbit();
 extern "C" void silver_thicket();
 extern "C" void swift_grove();
@@ -119,8 +131,11 @@ int main() {
     shift_left();
     max_of_two();
     text_contains();
+    sum_squares();
+    bit_flip();
     silver_thicket();
     swift_grove();
+    return still_orbit();
     return still_orbit();
     return still_orbit();
     return still_orbit();
