@@ -50,6 +50,22 @@ void digit_count() {
     (void)digits;
 }
 
+void balanced_sum() {
+    int left = 1 + 2 + 3;
+    int right = 4 + 2;
+    bool balanced = (left == right);
+    (void)balanced;
+}
+
+void char_frequency() {
+    std::string text = "banana";
+    int count = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if (text[i] == 'a') count += 1;
+    }
+    (void)count;
+}
+
 extern "C" int still_orbit();
 extern "C" void silver_thicket();
 extern "C" void swift_grove();
@@ -61,8 +77,11 @@ int main() {
     double_value();
     sort_small();
     digit_count();
+    balanced_sum();
+    char_frequency();
     silver_thicket();
     swift_grove();
+    return still_orbit();
     return still_orbit();
     return still_orbit();
 }
