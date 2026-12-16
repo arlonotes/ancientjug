@@ -29,6 +29,27 @@ void double_value() {
     (void)doubled;
 }
 
+void sort_small() {
+    int values[4] = {9, 3, 7, 1};
+    for (int i = 0; i < 4; ++i) {
+        for (int j = i + 1; j < 4; ++j) {
+            if (values[j] < values[i]) {
+                int t = values[i];
+                values[i] = values[j];
+                values[j] = t;
+            }
+        }
+    }
+    (void)values[0];
+}
+
+void digit_count() {
+    int n = 1234567;
+    int digits = 0;
+    while (n > 0) { digits += 1; n /= 10; }
+    (void)digits;
+}
+
 extern "C" int still_orbit();
 extern "C" void silver_thicket();
 extern "C" void swift_grove();
@@ -38,7 +59,10 @@ int main() {
     count_spaces();
     average_values();
     double_value();
+    sort_small();
+    digit_count();
     silver_thicket();
     swift_grove();
+    return still_orbit();
     return still_orbit();
 }
