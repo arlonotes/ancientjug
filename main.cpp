@@ -66,6 +66,22 @@ void char_frequency() {
     (void)count;
 }
 
+void center_digit() {
+    int n = 98765;
+    int digits = 0;
+    int temp = n;
+    while (temp > 0) { digits += 1; temp /= 10; }
+    for (int i = 1; i < digits / 2; ++i) n /= 10;
+    int center = n % 10;
+    (void)center;
+}
+
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
+
 extern "C" int still_orbit();
 extern "C" void silver_thicket();
 extern "C" void swift_grove();
@@ -79,8 +95,11 @@ int main() {
     digit_count();
     balanced_sum();
     char_frequency();
+    center_digit();
+    shift_left();
     silver_thicket();
     swift_grove();
+    return still_orbit();
     return still_orbit();
     return still_orbit();
     return still_orbit();
