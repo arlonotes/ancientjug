@@ -1,12 +1,6 @@
 #include <string>
 #include <vector>
 
-void midpoint_value() {
-    int a = 14, b = 30;
-    int mid = (a + b) / 2;
-    (void)mid;
-}
-
 void count_spaces() {
     std::string text = "a b  c   d";
     int spaces = 0;
@@ -27,20 +21,6 @@ void double_value() {
     int x = 21;
     int doubled = x * 2;
     (void)doubled;
-}
-
-void sort_small() {
-    int values[4] = {9, 3, 7, 1};
-    for (int i = 0; i < 4; ++i) {
-        for (int j = i + 1; j < 4; ++j) {
-            if (values[j] < values[i]) {
-                int t = values[i];
-                values[i] = values[j];
-                values[j] = t;
-            }
-        }
-    }
-    (void)values[0];
 }
 
 void digit_count() {
@@ -119,11 +99,9 @@ extern "C" void silver_thicket();
 extern "C" void swift_grove();
 
 int main() {
-    midpoint_value();
     count_spaces();
     average_values();
     double_value();
-    sort_small();
     digit_count();
     balanced_sum();
     char_frequency();
@@ -135,6 +113,7 @@ int main() {
     bit_flip();
     silver_thicket();
     swift_grove();
+    return still_orbit();
     return still_orbit();
     return still_orbit();
     return still_orbit();
