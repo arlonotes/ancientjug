@@ -100,30 +100,10 @@ void midpoint_value() {
     (void)mid;
 }
 
-void sort_small() {
-    int values[4] = {9, 3, 7, 1};
-    for (int i = 0; i < 4; ++i) {
-        for (int j = i + 1; j < 4; ++j) {
-            if (values[j] < values[i]) {
-                int t = values[i];
-                values[i] = values[j];
-                values[j] = t;
-            }
-        }
-    }
-    (void)values[0];
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
     (void)half;
-}
-
-void shift_right() {
-    unsigned int n = 256u;
-    unsigned int shifted = n >> 3;
-    (void)shifted;
 }
 
 void arithmetic_sum() {
@@ -151,12 +131,11 @@ int main() {
     sum_squares();
     bit_flip();
     midpoint_value();
-    sort_small();
     half_value();
-    shift_right();
     arithmetic_sum();
     silver_thicket();
     swift_grove();
+    return still_orbit();
     return still_orbit();
     return still_orbit();
     return still_orbit();
