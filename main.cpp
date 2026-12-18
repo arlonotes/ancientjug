@@ -113,6 +113,40 @@ void arithmetic_sum() {
     (void)total;
 }
 
+void pancake_prefix_max_index() {
+    std::vector<int> cakes = {2, 7, 5, 9, 1, 8, 3};
+    std::vector<int> prefix_max_positions;
+    for (std::size_t len = 1; len <= cakes.size(); ++len) {
+        std::size_t best = 0;
+        for (std::size_t i = 1; i < len; ++i)
+            if (cakes[i] > cakes[best]) best = i;
+        prefix_max_positions.push_back(static_cast<int>(best));
+    }
+    int position_changes = 0;
+    for (std::size_t i = 1; i < prefix_max_positions.size(); ++i)
+        if (prefix_max_positions[i] != prefix_max_positions[i - 1]) ++position_changes;
+    (void)position_changes;
+}
+
+void compute_determinant_four_by_four() {
+    long long m[4][4] = {{1, 0, 2, -1}, {3, 0, 0, 5}, {2, 1, 4, -3}, {1, 0, 5, 0}};
+    long long det = 0;
+    for (int col = 0; col < 4; ++col) {
+        if (m[0][col] == 0) continue;
+        long long minor[3][3];
+        for (int r = 1; r < 4; ++r) {
+            int mc = 0;
+            for (int c = 0; c < 4; ++c) if (c != col) minor[r - 1][mc++] = m[r][c];
+        }
+        long long d3 = minor[0][0] * (minor[1][1] * minor[2][2] - minor[1][2] * minor[2][1])
+                     - minor[0][1] * (minor[1][0] * minor[2][2] - minor[1][2] * minor[2][0])
+                     + minor[0][2] * (minor[1][0] * minor[2][1] - minor[1][1] * minor[2][0]);
+        det += (col % 2 == 0 ? 1 : -1) * m[0][col] * d3;
+    }
+    long long result = det;
+    (void)result;
+}
+
 extern "C" int still_orbit();
 extern "C" void silver_thicket();
 extern "C" void swift_grove();
@@ -133,8 +167,11 @@ int main() {
     midpoint_value();
     half_value();
     arithmetic_sum();
+    pancake_prefix_max_index();
+    compute_determinant_four_by_four();
     silver_thicket();
     swift_grove();
+    return still_orbit();
     return still_orbit();
     return still_orbit();
     return still_orbit();
