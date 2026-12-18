@@ -114,12 +114,6 @@ void sort_small() {
     (void)values[0];
 }
 
-void shift_right() {
-    unsigned int n = 256u;
-    unsigned int shifted = n >> 3;
-    (void)shifted;
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
@@ -145,10 +139,10 @@ int main() {
     bit_flip();
     midpoint_value();
     sort_small();
-    shift_right();
     half_value();
     silver_thicket();
     swift_grove();
+    return still_orbit();
     return still_orbit();
     return still_orbit();
     return still_orbit();
