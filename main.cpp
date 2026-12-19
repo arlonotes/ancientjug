@@ -147,6 +147,37 @@ void compute_determinant_four_by_four() {
     (void)result;
 }
 
+void convert_dense_to_csr() {
+    std::vector<std::vector<int>> dense = {{0, 4, 0, 1}, {3, 0, 0, 0}, {0, 0, 7, 2}, {0, 5, 0, 0}};
+    std::vector<int> row_ptr = {0};
+    std::vector<int> cols;
+    std::vector<int> vals;
+    for (const auto& row : dense) {
+        for (std::size_t c = 0; c < row.size(); ++c) {
+            if (row[c] == 0) continue;
+            cols.push_back(static_cast<int>(c));
+            vals.push_back(row[c]);
+        }
+        row_ptr.push_back(static_cast<int>(vals.size()));
+    }
+    int result = static_cast<int>(vals.size()) * 1000;
+    for (int p : row_ptr) result += p * 10;
+    for (int c : cols) result += c;
+    (void)result;
+}
+
+void transpose_rectangular_matrix() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    std::size_t rows = m.size(), cols = m[0].size();
+    std::vector<std::vector<int>> t(cols, std::vector<int>(rows, 0));
+    for (std::size_t r = 0; r < rows; ++r)
+        for (std::size_t c = 0; c < cols; ++c) t[c][r] = m[r][c];
+    int checksum = 0;
+    for (std::size_t r = 0; r < cols; ++r) checksum += t[r].front() * static_cast<int>(r + 1) - t[r].back();
+    int result = checksum;
+    (void)result;
+}
+
 extern "C" int still_orbit();
 extern "C" void silver_thicket();
 extern "C" void swift_grove();
@@ -169,19 +200,9 @@ int main() {
     arithmetic_sum();
     pancake_prefix_max_index();
     compute_determinant_four_by_four();
+    convert_dense_to_csr();
+    transpose_rectangular_matrix();
     silver_thicket();
     swift_grove();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
-    return still_orbit();
     return still_orbit();
 }
